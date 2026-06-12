@@ -1,0 +1,510 @@
+from IPython.display import HTML
+
+html_content = '''
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 | Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* ==========================================================================
+           RESET & CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #059669;
+            --primary-light: #ecfdf5;
+            --primary-hover: #047857;
+            --secondary: #111827;
+            --bg-clean: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-clean);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ==========================================================================
+           HEADER & NAVEGAÇÃO RESPONSIVA
+           ========================================================================== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-left: 28px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(5, 150, 105, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 640px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+            border-color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           SEÇÕES DE CONTEÚDO & LAYOUT GRID RESPONSIVO
+           ========================================================================== */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-alt {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+
+        .section-title h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Sistema Flexbox Responsivo para Grids */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -12px;
+        }
+
+        .col-2 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        .col-3 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        /* Cards Minimalistas */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            height: 100%;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* Indicador geométrico minimalista substituindo ícones pesados */
+        .card-icon::before {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            border-radius: 2px;
+            top: 17px;
+            left: 17px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           BLOCO DE CÓDIGO (TERMINAL PARA ESTUDANTES DE TI)
+           ========================================================================== */
+        .code-container {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            padding: 24px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9rem;
+            color: #f8fafc;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+
+        .code-header {
+            border-bottom: 1px solid #334155;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .code-line {
+            margin-bottom: 6px;
+            white-space: pre;
+        }
+
+        .kw { color: #34d399; } /* Palavra-chave (Verde Menta) */
+        .fn { color: #60a5fa; } /* Função (Azul) */
+        .str { color: #fbbf24; } /* String (Âmbar) */
+        .comment { color: #64748b; } /* Comentário */
+
+        /* ==========================================================================
+           RODAPÉ
+           ========================================================================== */
+        footer {
+            background-color: var(--secondary);
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-right {
+            font-family: monospace;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           MEDIA QUERIES (RESPONSIVIDADE ACESSÍVEL)
+           ========================================================================== */
+
+        /* Tablets e Notebooks Pequenos */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.25rem;
+            }
+
+            .col-2 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
+            .col-3 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+
+        /* Desktops e Monitores Maiores */
+        @media (min-width: 1024px) {
+            .col-3 {
+                flex: 0 0 33.333%;
+                max-width: 33.333%;
+            }
+        }
+
+        /* Adaptações para Telas Muito Pequenas (Smartphones) */
+        @media (max-width: 560px) {
+            .nav-menu {
+                display: none; /* Simplificação minimalista para foco no conteúdo mobile */
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .footer-wrapper {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="brand">Agrinho<span>2026</span></div>
+                <div class="nav-menu">
+                    <a href="#sobre">O Tema</a>
+                    <a href="#tecnologia">Tecnologia</a>
+                    <a href="#codigo">Conexão Urbana</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">SEED-PR // Ensino Médio Técnico</span>
+                <h1>Agro forte, futuro sustentável</h1>
+                <p>O equilíbrio perfeito entre a alta produtividade no campo e a conservação ecológica, projetado, otimizado e codificado pela mente da nova geração de desenvolvedores.</p>
+                <div class="btn-group">
+                    <a href="#sobre" class="btn btn-primary">Explorar Conceito</a>
+                    <a href="#tecnologia" class="btn btn-secondary">Soluções Tech</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Desafio do Equilíbrio</h2>
+                <p>Como alinhar de maneira lógica e escalável o potencial de cultivo à manutenção rigorosa da saúde ambiental do planeta.</p>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Produção Inteligente</h3>
+                        <p>Alimentar uma população crescente exige máxima eficiência operacional. Sistemas de software bem estruturados evitam o desperdício de insumos essenciais, maximizando os resultados sem expandir as fronteiras de desmate.</p>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Preservação Ativa</h3>
+                        <p>Sustentabilidade não é apenas teoria; requer monitoramento de dados em tempo real. Dashboards e bancos de dados eficientes controlam o uso hídrico, emissões e a regeneração de áreas nativas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tecnologia" class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Stack Tecnológica no Campo</h2>
+                <p>Entenda onde as principais áreas do desenvolvimento de software atuam diretamente na engenharia agroecológica moderna.</p>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Internet das Coisas (IoT)</h3>
+                        <p>Redes distribuídas de sensores embarcados coletando telemetria imediata sobre a humidade, acidez e necessidade de nutrientes do solo.</p>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Visão Computacional</h3>
+                        <p>Modelos matemáticos aplicados a imagens capturadas por drones, identificando anomalias na plantação para aplicação precisa de defensivos.</p>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Data Science</h3>
+                        <p>Pipelines de dados unindo históricos meteorológicos a algoritmos preditivos para blindar a colheita contra extremos climáticos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="codigo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Do Bit ao Broto: Conexão Urbana</h2>
+                <p>A codificação da rastreabilidade age como a ponte lógica que integra o campo às demandas sustentáveis da cidade inteligente.</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">pipeline_sustentavel.py</div>
+                <div class="code-line"><span class="comment"># Alinhamento automático entre produtividade e ecologia</span></div>
+                <div class="code-line"><span class="kw">class</span> <span class="fn">EcossistemaProdutivo</span>:</div>
+                <div class="code-line">    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, dados_campo, metas_verdes):</div>
+                <div class="code-line">        <span class="kw">self</span>.dados = dados_campo</div>
+                <div class="code-line">        <span class="kw">self</span>.limites = metas_verdes</div>
+                <div class="code-line">    </div>
+                <div class="code-line">    <span class="kw">def</span> <span class="fn">verificar_status</span>(<span class="kw">self</span>):</div>
+                <div class="code-line">        <span class="kw">if</span> <span class="kw">self</span>.dados.pegada_carbono <= <span class="kw">self</span>.limites.maxima:</div>
+                <div class="code-line">            <span class="kw">return</span> <span class="str">"Produção Certificada & Sustentável"</span></div>
+                <div class="code-line">        <span class="kw">return</span> <span class="str">"Otimização Necessária no Pipeline"</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-wrapper">
+                <div>
+                    <p>&copy; 2026 Concurso Agrinho. Secretaria de Estado da Educação do Paraná (SEED-PR).</p>
+                </div>
+                <div class="footer-right">
+                    &lt;code_for_the_future&gt;
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+'''
+
+HTML(html_content)
